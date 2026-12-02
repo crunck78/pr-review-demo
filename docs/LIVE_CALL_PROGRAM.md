@@ -141,6 +141,36 @@ push → CI (lint + tests) → AI review → human review → merge
 
 ---
 
+## Further reading
+
+### Pull requests and code review
+
+- **[Google Engineering Practices](https://google.github.io/eng-practices/)**: the best public guide on the topic, short and practical. Start here.
+  - [Author's guide](https://google.github.io/eng-practices/review/developer/): small changes, good descriptions, handling reviewer comments
+  - [Reviewer's guide](https://google.github.io/eng-practices/review/reviewer/): what to look for, review speed, writing comments. Key principle: approve once a change improves the overall code health, even if it is not perfect.
+- **[Conventional Comments](https://conventionalcomments.org/)**: the `blocking:` / `nit:` / `suggestion:` / `praise:` labels used in this session
+- **[GitLab code review guidelines](https://docs.gitlab.com/development/code_review/)**: a formal review process at a large company (roles, approvals, response times)
+- **[Microsoft Engineering Playbook: Code Reviews](https://microsoft.github.io/code-with-engineering-playbook/code-reviews/)**: author and reviewer guidance plus language-specific checklists
+- **[GitHub: Helping others review your changes](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/getting-started/helping-others-review-your-changes)**: the author's side, from GitHub
+- **[Conventional Commits](https://www.conventionalcommits.org/)**: a convention for commit messages that keeps history readable
+
+**Research:**
+
+- [Modern Code Review: A Case Study at Google](https://research.google/pubs/modern-code-review-a-case-study-at-google/) (2018): how reviews work at scale; most changes are small and get a first response within hours
+- The SmartBear / Cisco code review study: review quality drops sharply beyond roughly 200–400 lines or 60–90 minutes per session, which is where the "~400 lines" guideline comes from
+
+### Branching workflows
+
+| Workflow | In short | Good fit for |
+|---|---|---|
+| **[GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow)** | `main` is always deployable; every change is a short-lived branch plus a PR | Most teams shipping web applications. **Recommended default.** |
+| **[Trunk-based development](https://trunkbaseddevelopment.com/)** | Branches live a day or two at most; unfinished work hides behind feature flags | Mature teams with strong CI and frequent deploys |
+| **[Git Flow](https://nvie.com/posts/a-successful-git-branching-model/)** | `develop`, `release/*`, `hotfix/*` and `main` | Software with explicit versioned releases (mobile apps, libraries). Its author's 2020 note advises against it for continuously delivered web apps. |
+
+**Why short-lived branches:** the [DORA research](https://dora.dev/) links trunk-based development and frequent integration to faster delivery and fewer failed changes. Long-lived branches produce huge pull requests, and huge pull requests get poor reviews.
+
+---
+
 ## Facilitator preparation
 
 - [ ] Push both branches to a fresh GitHub repository and open the demo PR
