@@ -35,12 +35,16 @@ The answer is obvious, and that is the point: reviewability is something the aut
 ## 5–15 min · The PR as the author's product
 
 **Size and scope.** One purpose per PR. Aim for roughly 400 changed lines or fewer; beyond that, review quality drops sharply. Refactorings and features go in separate PRs.
+*Reference: [Google: Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html)*
 
 **Title and description.** The description answers three questions: *what* changed, *why* it changed, and *how* to test it. Link the ticket. Show the repository's `.github/pull_request_template.md` as an example.
+*References: [Google: Writing good CL descriptions](https://google.github.io/eng-practices/review/developer/cl-descriptions.html) · [GitHub: Creating a pull request template](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository)*
 
 **Draft PRs.** Open a PR as a draft to get early feedback on direction before polishing.
+*Reference: [GitHub: About pull requests (draft pull requests)](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)*
 
 **Self-review.** Before clicking "Ready for review", read your own diff in the GitHub UI. Authors catch a surprising number of issues (debug output, leftover TODOs, unrelated changes) simply by seeing the diff the way the reviewer will.
+*Reference: [GitHub: Helping others review your changes](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/getting-started/helping-others-review-your-changes)*
 
 **Green CI is necessary, not sufficient.** Passing tests only prove what the tests check.
 
@@ -56,6 +60,8 @@ The answer is obvious, and that is the point: reviewability is something the aut
 4. **Readability:** naming, structure, comments where intent is not obvious.
 5. **Style:** ideally zero human comments here, because linters and formatters should handle it.
 
+*References: [Google: What to look for in a code review](https://google.github.io/eng-practices/review/reviewer/looking-for.html) · [Google: The standard of code review](https://google.github.io/eng-practices/review/reviewer/standard.html)*
+
 **GitHub features to demo live:**
 
 - Inline comments and multi-line comments
@@ -63,7 +69,9 @@ The answer is obvious, and that is the point: reviewability is something the aut
 - The three review outcomes: *Comment*, *Approve*, *Request changes*
 - "Viewed" checkboxes to track progress through large diffs
 
-**Comment conventions** that make intent explicit:
+*References: [GitHub: Commenting on a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/commenting-on-a-pull-request) · [GitHub: About pull request reviews](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews) · [GitHub: Incorporating feedback (applying suggested changes)](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/incorporating-feedback-in-your-pull-request)*
+
+**Comment conventions** that make intent explicit ([Conventional Comments](https://conventionalcomments.org/)):
 
 | Prefix | Meaning |
 |---|---|
@@ -74,12 +82,13 @@ The answer is obvious, and that is the point: reviewability is something the aut
 | `praise:` | Something done well, worth saying out loud |
 
 **Tone.** Comment on the code, not the person. Ask questions instead of giving orders: *"What happens if `code` is empty?"* works better than *"This is wrong."*
+*Reference: [Google: How to write code review comments](https://google.github.io/eng-practices/review/reviewer/comments.html)*
 
 ---
 
 ## 27–45 min · AI review demo (the core of the session)
 
-**Setup:** this repository contains a feature branch with a pull request that adds coupon codes to orders. An AI reviewer (GitHub App) is installed on the repository.
+**Setup:** this repository contains a feature branch with a pull request that adds coupon codes to orders. An AI reviewer (GitHub App) is installed on the repository: [CodeRabbit](https://docs.coderabbit.ai/), see [`docs/AI_REVIEWER.md`](AI_REVIEWER.md) for setup and commands.
 
 **Script:**
 
@@ -116,6 +125,9 @@ push → CI (lint + tests) → AI review → human review → merge
 - **Branch protection / rulesets** on `main`: require a PR, at least one approving review, and passing status checks
 - **CODEOWNERS:** automatically request reviews from the people responsible for a path
 - **Dismiss stale approvals** when new commits are pushed
+- **Secret scanning:** catches committed tokens and passwords before a human or AI reviewer sees them
+
+*References: [GitHub: About rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets) · [GitHub: About protected branches (incl. dismissing stale approvals)](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) · [GitHub: About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) · [GitHub: About secret scanning](https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning)*
 
 **Discussion prompt:** AI review speeds up the first feedback loop, but research on large numbers of AI-assisted PRs also shows more review "smells" when AI is involved. Where is the balance between speed and quality in your team?
 
@@ -138,6 +150,8 @@ push → CI (lint + tests) → AI review → human review → merge
 - [ ] Authorization and input validation checked
 - [ ] Every comment is labeled (`blocking`, `nit`, …)
 - [ ] I respond within one working day
+
+*Reference: [Google: Speed of code reviews](https://google.github.io/eng-practices/review/reviewer/speed.html)*
 
 ---
 
