@@ -4,6 +4,13 @@ A tiny Django order API used in the **Dev Workflows** live call on pull requests
 
 It is intentionally small so the whole diff of a pull request fits on one screen.
 
+> [!IMPORTANT]
+> **For educational purposes only.** This repository is teaching material for a live session on pull requests and code review.
+>
+> - Its pull requests contain **intentionally insecure and buggy code**, planted so that human and AI reviewers have something to find. Do not copy this code into real projects, and do not deploy it.
+> - All credentials, tokens and passwords in this repository are **fake** and grant access to nothing. Secret-scanning alerts on them are expected.
+> - The AI review results shown here are examples from one run. AI reviewers are not deterministic; results will vary.
+
 ## Run locally
 
 ```bash
