@@ -94,7 +94,7 @@ The answer is obvious, and that is the point: reviewability is something the aut
 
 1. Open the PR and briefly read the description together. Ask the audience to spot problems in the diff themselves for two minutes.
 2. Let the AI review run (or show its result) and walk through the comments.
-3. Sort every finding into one of three columns, together with the audience:
+3. Sort the findings into three columns. The facilitator fills in the table while walking through the review; the audience answers one question in the chat: *"Did the AI catch everything? Yes or no?"*
 
 | Caught by AI | Missed by AI | False positive / noise |
 |---|---|---|
