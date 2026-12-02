@@ -92,7 +92,7 @@ The answer is obvious, and that is the point: reviewability is something the aut
 | | | |
 
 4. Reveal the original ticket for the feature and check the PR against its acceptance criteria. Discuss: *could the AI have known this?*
-5. **Optional second pass:** add a team style guide for the AI reviewer, re-run the review and compare. Lesson: an AI reviewer is only as good as the context it gets.
+5. **Second pass:** open a second pull request with the same code, whose description includes the ticket's acceptance criteria. Compare the two AI reviews. Lesson: an AI reviewer is only as good as the context it gets.
 
 **Key takeaways from the demo:**
 
